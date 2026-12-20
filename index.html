@@ -200,19 +200,47 @@
   .hp .result-body strong { color: var(--pink-deep); }
   .lp .result-body strong { color: var(--green-deep); }
 
-  .history {
+  /* あなたの回答（プルダウン） */
+  .answers-log {
     text-align: left;
     margin: 20px 0 0;
-    padding: 16px 18px;
     background: var(--white);
     border-radius: 16px;
+  }
+  .answers-log summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text);
+    border-radius: 16px;
+  }
+  .answers-log summary::-webkit-details-marker { display: none; }
+  .answers-log summary:focus-visible { outline: 3px solid var(--pink-deep); outline-offset: 2px; }
+  .answers-log summary::after {
+    content: "";
+    width: 8px; height: 8px;
+    border-right: 2px solid var(--pink);
+    border-bottom: 2px solid var(--pink);
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform .25s ease;
+  }
+  .answers-log[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+  .history {
+    margin: 0;
+    padding: 0 18px 14px;
     font-size: 12.5px;
     color: var(--sub);
     list-style: none;
     line-height: 1.6;
+    animation: fade .3s ease;
   }
   .history li { padding: 4px 0; display: flex; gap: 8px; align-items: baseline; }
-  .history .title { font-family: var(--font-head); font-weight: 700; color: var(--text); }
   .tag { flex-shrink: 0; font-weight: 700; font-size: 10.5px; padding: 2px 8px; border-radius: 999px; color: #fff; }
   .tag.yes { background: var(--green); }
   .tag.no  { background: var(--pink); }
@@ -351,7 +379,10 @@
         <p class="cta-sub">友だち追加後、メッセージを送ってください</p>
       </div>
 
-      <ul class="history" id="history"></ul>
+      <details class="answers-log" id="answers-log">
+        <summary>あなたの回答を見る</summary>
+        <ul class="history" id="history"></ul>
+      </details>
       <div class="actions">
         <button class="btn btn-main" id="btn-retry">もう一度診断する</button>
       </div>
@@ -426,7 +457,8 @@
     $('result-type').textContent = key;
     $('result-catch').innerHTML = nl2br(r.catch);
     $('result-body').innerHTML = `<strong>${r.title}</strong>${r.body}`;
-    $('history').innerHTML = '<li class="title">あなたの回答</li>' + history.map(({ id, answer }) =>
+    $('answers-log').open = false;
+    $('history').innerHTML = history.map(({ id, answer }) =>
       `<li><span class="tag ${answer}">${answer.toUpperCase()}</span>${QUESTIONS[id].label}　${QUESTIONS[id].text.replace(/\n/g, '')}</li>`
     ).join('');
     $('cta').classList.toggle('show', key === 'LP');
