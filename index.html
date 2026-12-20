@@ -131,6 +131,26 @@
   .tag.yes { background: var(--yes); color: var(--yes-text); }
   .tag.no  { background: var(--no);  color: var(--no-text); }
   .actions { margin-top: 24px; }
+  /* LP結果のみの相談CTA */
+  .cta {
+    display: none;
+    margin-top: 20px;
+    padding: 24px 20px;
+    border: 2px dashed var(--lp-text);
+    border-radius: var(--radius);
+    background: #f4f8f4;
+  }
+  .cta.show { display: block; animation: fade .35s ease; }
+  .cta-lead { font-size: 17px; font-weight: 800; color: var(--lp-text); margin: 0 0 8px; line-height: 1.6; }
+  .cta-text { font-size: 14px; line-height: 1.8; margin: 0 0 18px; }
+  .btn-cta {
+    display: block;
+    text-decoration: none;
+    background: var(--lp-text);
+    color: #fff;
+    font-size: 16px;
+    box-shadow: 0 4px 14px rgba(79, 106, 85, .3);
+  }
   .note { font-size: 12px; color: var(--sub); line-height: 1.7; margin: 20px 0 0; }
 </style>
 </head>
@@ -169,6 +189,11 @@
       <p class="result-catch" id="result-catch"></p>
       <p class="result-body" id="result-body"></p>
     </div>
+    <div class="cta" id="cta">
+      <p class="cta-lead">LP制作したい！<br>相談してみたい！</p>
+      <p class="cta-text">という方は、コチラから<br>無料相談できます！</p>
+      <a class="btn btn-cta" id="cta-link" target="_blank" rel="noopener">無料相談はこちら ›</a>
+    </div>
     <ul class="history" id="history"></ul>
     <div class="actions">
       <button class="btn btn-start" id="btn-retry">もう一度診断する</button>
@@ -201,6 +226,9 @@
       body: '特定のサービスの申し込みや購入を増やしたいあなた。サービスの魅力を伝え、お客様の行動に自然とつなげるランディングページがおすすめです。',
     },
   };
+
+  // LPの結果にだけ表示する「無料相談」ボタンのリンク先（LINE・フォーム・メールなどに差し替えてください）
+  const CONTACT_URL = 'https://example.com/contact';
 
   const START = 'q1';
   const MAX_STEPS = 4; // 最長ルートの質問数（進捗ドット用）
@@ -238,6 +266,8 @@
     $('history').innerHTML = '<li style="font-weight:700">あなたの回答</li>' + history.map(({ id, answer }) =>
       `<li><span class="tag ${answer}">${answer.toUpperCase()}</span>${QUESTIONS[id].label}　${QUESTIONS[id].text.replace(/\n/g, '')}</li>`
     ).join('');
+    $('cta').classList.toggle('show', key === 'LP');
+    $('cta-link').href = CONTACT_URL;
     show('result');
   }
 
