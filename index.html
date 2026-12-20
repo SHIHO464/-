@@ -6,7 +6,7 @@
 <title>YES・NO診断｜今のあなたに必要なのはHP？LP？｜Atelier palette</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   /* ===== ブランドカラー（Atelier palette ガイドライン） ===== */
   :root {
@@ -24,7 +24,7 @@
     --line-green: #06C755;
     --radius: 20px;
 
-    --font-logo: "Great Vibes", "Playfair Display", cursive;
+    --font-logo: "Allura", "Playfair Display", cursive;
     --font-head: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
     --font-body: "Noto Sans JP", "游ゴシック", "Yu Gothic", sans-serif;
   }
@@ -52,38 +52,7 @@
     overflow: hidden;
   }
 
-  /* ===== ヘッダー：斜めのカラーブロック ===== */
-  .hero {
-    position: relative;
-    padding: 30px 24px 34px;
-    text-align: center;
-    background:
-      linear-gradient(160deg, var(--pink) 0 52%, transparent 52.2%),
-      linear-gradient(200deg, transparent 0 62%, var(--green) 62.2%),
-      var(--yellow);
-    color: var(--text);
-  }
-  .hero.compact { padding: 18px 24px 22px; }
-  .hero-en {
-    font-size: 11px;
-    letter-spacing: .32em;
-    margin: 0 0 4px;
-    font-weight: 500;
-  }
-  .hero-title {
-    font-family: var(--font-head);
-    font-weight: 700;
-    font-size: 23px;
-    line-height: 1.55;
-    margin: 0;
-    color: var(--text);
-    text-shadow: 0 0 12px rgba(255,255,255,.9), 0 0 2px rgba(255,255,255,.9);
-  }
-  .hero-title small { font-size: .7em; }
-  .hero.compact .hero-title { font-size: 17px; }
-  .hero-rule { width: 48px; height: 1px; background: var(--text); opacity: .5; margin: 12px auto; border: 0; }
-
-  .body { padding: 28px 26px 30px; text-align: center; }
+  .body { padding: 34px 26px 30px; text-align: center; }
 
   /* ===== ロゴ（ブラシストローク＋筆記体） ===== */
   .logo {
@@ -97,20 +66,25 @@
     position: relative;
     z-index: 1;
     font-family: var(--font-logo);
-    font-size: 44px;
+    font-size: 52px;
     line-height: 1;
     color: var(--text);
   }
   .logo-kana { font-size: 11px; letter-spacing: .4em; color: var(--sub); margin: 2px 0 0; font-family: var(--font-head); }
   .logo.small .logo-text { font-size: 28px; }
 
-  .lead { color: var(--text); font-size: 14px; line-height: 2; margin: 20px 0 22px; }
+  .title-en { font-size: 11px; letter-spacing: .32em; color: var(--pink-deep); margin: 30px 0 6px; font-weight: 700; }
+  .title { font-family: var(--font-head); font-weight: 700; font-size: 19px; line-height: 1.6; margin: 0; }
+  .title-big {
+    display: inline-block;
+    font-size: 34px;
+    letter-spacing: .04em;
+    padding: 0 10px;
+    background: linear-gradient(transparent 62%, var(--yellow) 62%);
+  }
+  .title-big small { font-size: .6em; }
+  .lead { color: var(--text); font-size: 14px; line-height: 2; margin: 22px 0 28px; }
 
-  .keywords { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 26px; padding: 0; list-style: none; }
-  .keywords li { font-size: 11px; padding: 4px 11px; border-radius: 999px; font-family: var(--font-head); font-weight: 700; }
-  .keywords li:nth-child(3n+1) { background: var(--pink-soft); color: var(--pink-deep); }
-  .keywords li:nth-child(3n+2) { background: #FAF8E2; color: #9A9150; }
-  .keywords li:nth-child(3n)   { background: var(--green-soft); color: var(--green-deep); }
 
   /* ===== 画面切替 ===== */
   .screen { display: none; animation: fade .4s ease; }
@@ -312,13 +286,6 @@
 
 <main class="app">
 
-  <!-- ヘッダー -->
-  <header class="hero" id="hero">
-    <p class="hero-en">YES・NO SHINDAN</p>
-    <hr class="hero-rule">
-    <h1 class="hero-title">今のあなたに必要なのは<br>HP<small>？</small>LP<small>？</small></h1>
-  </header>
-
   <div class="body">
 
     <!-- スタート画面 -->
@@ -334,11 +301,10 @@
       </div>
       <p class="logo-kana">アトリエ パレット</p>
 
-      <p class="lead">4つ以内の質問に<br>YES / NO で答えるだけ。<br>今、優先して作るべきページがわかります。</p>
+      <p class="title-en">YES・NO 診断</p>
+      <h1 class="title">今のあなたに必要なのは<br><span class="title-big">HP<small>？</small>LP<small>？</small></span></h1>
 
-      <ul class="keywords" aria-hidden="true">
-        <li>やさしさ</li><li>前向き</li><li>信頼</li><li>あなたらしさ</li>
-      </ul>
+      <p class="lead">4つ以内の質問に<br>YES / NO で答えるだけ。<br>今、優先して作るべきページがわかります。</p>
 
       <button class="btn btn-main" id="btn-start">START</button>
       <p class="note">※現時点でどちらを優先して作るべきかを<br>判断するための診断です。</p>
@@ -440,7 +406,6 @@
   function show(name) {
     Object.values(screens).forEach((s) => s.classList.remove('active'));
     screens[name].classList.add('active');
-    $('hero').classList.toggle('compact', name !== 'start');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
