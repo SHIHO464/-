@@ -325,6 +325,25 @@
     .screen, .cta.show { animation: none; }
   }
 </style>
+<!-- ===== アクセス解析（Googleアナリティクス4） =====
+     下の GA_ID を、GA4の「測定ID」（G- で始まる文字列）に書き換えると計測が始まります。 -->
+<script>
+  const GA_ID = 'G-XXXXXXXXXX';
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  if (/^G-[A-Z0-9]+$/.test(GA_ID) && GA_ID !== 'G-XXXXXXXXXX') {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', GA_ID);  // ページの訪問（page_view）は自動で計測されます
+  }
+  // ページ内の出来事をGA4へ送る（測定IDが未設定のときは何もしません）
+  function track(eventName, params) {
+    gtag('event', eventName, Object.assign({ transport_type: 'beacon' }, params || {}));
+  }
+</script>
 </head>
 <body>
 
@@ -502,6 +521,7 @@
     ).join('');
     $('cta').classList.toggle('show', key === 'LP');
     $('cta-link').href = CONTACT_URL;
+    track(key === 'LP' ? 'result_lp' : 'result_hp');
     show('result');
   }
 
@@ -528,7 +548,8 @@
   }
 
   // ===== イベント =====
-  $('btn-start').addEventListener('click', reset);
+  $('btn-start').addEventListener('click', () => { track('diagnosis_start'); reset(); });
+  $('cta-link').addEventListener('click', () => track('line_click', { link_url: CONTACT_URL }));
   $('btn-retry').addEventListener('click', reset);
   $('btn-back').addEventListener('click', back);
   document.querySelectorAll('[data-answer]').forEach((btn) =>
