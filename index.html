@@ -272,7 +272,7 @@
     grid-template-columns: 1fr 1fr;
     gap: 4px;
     max-width: 320px;
-    margin: 4px auto 10px;
+    margin: 4px auto 18px;
   }
   .bubble {
     position: relative;
@@ -280,12 +280,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 4% 10% 14%;
+    padding: 4% 6% 14%;
     margin: 0;
     font-family: var(--font-head);
     font-weight: 700;
-    font-size: 15px;
-    line-height: 1.5;
+    font-size: clamp(14px, 4.4vw, 17px);
+    line-height: 1.45;
     color: var(--text);
   }
   .bubble::before {
@@ -300,7 +300,7 @@
   .bubble.b1 { --c: var(--pink); transform: rotate(-3deg); }
   .bubble.b2 { --c: #8FC7B5; transform: rotate(3deg) translateY(10px); }
   .bubble.b2::before { transform: scaleX(-1); }  /* しっぽを内側に向ける */
-  .cta-text { font-size: 13.5px; line-height: 1.9; margin: 0 0 18px; color: var(--text); }
+  .cta-text { white-space: nowrap; font-size: clamp(11px, 3.6vw, 13.5px); line-height: 1.9; margin: 0 0 18px; color: var(--text); }
   .btn-line {
     display: flex;
     align-items: center;
@@ -408,7 +408,7 @@
           <p class="bubble b1"><span>LP制作<br>したい！</span></p>
           <p class="bubble b2"><span>相談して<br>みたい！</span></p>
         </div>
-        <p class="cta-text">という方は、LINEから<br>お気軽に無料相談できます。</p>
+        <p class="cta-text">LINEからお気軽に無料相談できます。</p>
         <a class="btn btn-line" id="cta-link" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.4-.2.9-.7 2.6-.8 3-.1.5.2.5.4.4.2-.1 2.6-1.8 3.7-2.5.9.2 1.8.3 2.7.3 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
           LINEで無料相談する
