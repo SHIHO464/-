@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YES・NO診断｜今のあなたに必要なのはHP？LP？</title>
+<style>
+  :root {
+    --bg: #f7f4ef;
+    --card: #ffffff;
+    --beige: #f1ebe3;
+    --beige-line: #d9cfc2;
+    --brown: #9c9282;
+    --text: #3d3a35;
+    --sub: #7a7266;
+    --yes: #dfe8df;
+    --yes-text: #4f6a55;
+    --no: #f0dcd6;
+    --no-text: #9a5f52;
+    --hp-bg: #eaddd6;
+    --hp-text: #7a5c50;
+    --lp-bg: #dfe8df;
+    --lp-text: #4f6a55;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+  .app {
+    width: 100%;
+    max-width: 480px;
+    background: var(--card);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px rgba(120, 100, 80, .10);
+    padding: 36px 28px 32px;
+    text-align: center;
+  }
+  .eyebrow {
+    letter-spacing: .2em;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--brown);
+    margin: 0 0 8px;
+  }
+  h1 { font-size: 22px; line-height: 1.5; margin: 0 0 20px; }
+  .lead { color: var(--sub); font-size: 14px; line-height: 1.8; margin: 0 0 28px; }
+
+  .screen { display: none; animation: fade .35s ease; }
+  .screen.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* ボタン */
+  .btn {
+    appearance: none;
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 16px 24px;
+    transition: transform .12s ease, filter .12s ease;
+  }
+  .btn:hover { filter: brightness(.97); }
+  .btn:active { transform: scale(.97); }
+  .btn:focus-visible { outline: 3px solid var(--brown); outline-offset: 3px; }
+  .btn-start {
+    background: var(--brown);
+    color: #fff;
+    letter-spacing: .25em;
+    width: 100%;
+    font-size: 16px;
+  }
+  .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+  .btn-yes { background: var(--yes); color: var(--yes-text); font-size: 18px; }
+  .btn-no  { background: var(--no);  color: var(--no-text);  font-size: 18px; }
+  .btn-text {
+    background: none;
+    color: var(--sub);
+    font-weight: 500;
+    font-size: 14px;
+    padding: 10px 12px;
+    margin-top: 16px;
+  }
+  .btn-text:disabled { visibility: hidden; }
+
+  /* 進捗 */
+  .progress { display: flex; justify-content: center; gap: 8px; margin-bottom: 24px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--beige-line); transition: background .2s; }
+  .dot.done { background: var(--brown); }
+
+  /* 質問カード */
+  .q-card {
+    background: var(--beige);
+    border: 1.5px solid var(--beige-line);
+    border-radius: var(--radius);
+    padding: 28px 20px;
+  }
+  .q-num { font-weight: 700; color: var(--brown); margin: 0 0 12px; letter-spacing: .05em; }
+  .q-text { font-size: 18px; line-height: 1.8; margin: 0; font-weight: 600; }
+
+  /* 結果 */
+  .result-card { border-radius: var(--radius); padding: 28px 22px; text-align: left; }
+  .result-card.hp { background: var(--hp-bg); color: var(--hp-text); }
+  .result-card.lp { background: var(--lp-bg); color: var(--lp-text); }
+  .result-pre { font-size: 13px; margin: 0; text-align: center; }
+  .result-type { font-size: 64px; font-weight: 800; margin: 4px 0; text-align: center; line-height: 1.1; }
+  .result-catch { font-size: 14px; margin: 0 0 20px; text-align: center; }
+  .result-body { color: var(--text); font-size: 15px; line-height: 1.9; margin: 0; }
+  .result-body strong { display: block; font-size: 18px; margin-bottom: 8px; }
+  .history {
+    text-align: left;
+    margin: 20px 0 0;
+    padding: 16px 18px;
+    background: var(--bg);
+    border-radius: 14px;
+    font-size: 13px;
+    color: var(--sub);
+    list-style: none;
+  }
+  .history li { padding: 4px 0; display: flex; gap: 8px; align-items: baseline; }
+  .tag { flex-shrink: 0; font-weight: 700; font-size: 11px; padding: 2px 8px; border-radius: 999px; }
+  .tag.yes { background: var(--yes); color: var(--yes-text); }
+  .tag.no  { background: var(--no);  color: var(--no-text); }
+  .actions { margin-top: 24px; }
+  .note { font-size: 12px; color: var(--sub); line-height: 1.7; margin: 20px 0 0; }
+</style>
+</head>
+<body>
+<main class="app">
+
+  <!-- スタート画面 -->
+  <section class="screen active" id="screen-start">
+    <p class="eyebrow">YES・NO診断</p>
+    <h1>今のあなたに必要なのは<br>HP？LP？</h1>
+    <p class="lead">4つ以内の質問に YES / NO で答えるだけ。<br>今、優先して作るべきページがわかります。</p>
+    <button class="btn btn-start" id="btn-start">START</button>
+    <p class="note">※現時点でどちらを優先して作るべきかを判断するための診断です。</p>
+  </section>
+
+  <!-- 質問画面 -->
+  <section class="screen" id="screen-question">
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <div class="q-card">
+      <p class="q-num" id="q-num"></p>
+      <p class="q-text" id="q-text" aria-live="polite"></p>
+    </div>
+    <div class="answers">
+      <button class="btn btn-yes" data-answer="yes">YES</button>
+      <button class="btn btn-no"  data-answer="no">NO</button>
+    </div>
+    <button class="btn btn-text" id="btn-back">← ひとつ前に戻る</button>
+  </section>
+
+  <!-- 結果画面 -->
+  <section class="screen" id="screen-result">
+    <p class="eyebrow">診断結果</p>
+    <div class="result-card" id="result-card">
+      <p class="result-pre">あなたにおすすめなのは</p>
+      <p class="result-type" id="result-type"></p>
+      <p class="result-catch" id="result-catch"></p>
+      <p class="result-body" id="result-body"></p>
+    </div>
+    <ul class="history" id="history"></ul>
+    <div class="actions">
+      <button class="btn btn-start" id="btn-retry">もう一度診断する</button>
+    </div>
+    <p class="note">※現時点でどちらを優先して作るべきかを判断するための診断です。</p>
+  </section>
+
+</main>
+
+<script>
+  // ===== 診断データ（ここを編集すれば質問・分岐・結果を変更できます） =====
+  const QUESTIONS = {
+    q1: { label: 'Q1', text: 'あなたの事業や活動全体を\n知ってもらいたいですか？',               yes: 'q2', no: 'q3' },
+    q2: { label: 'Q2', text: '複数のサービスやメニューを\nまとめて紹介したいですか？',           yes: 'HP', no: 'q3' },
+    q3: { label: 'Q3', text: '今、特に申し込みや購入を\n増やしたいサービスがありますか？',       yes: 'q4', no: 'HP' },
+    q4: { label: 'Q4', text: 'サービスの紹介だけでなく、\n申し込みを後押しするページが欲しいですか？', yes: 'LP', no: 'HP' },
+  };
+
+  const RESULTS = {
+    HP: {
+      className: 'hp',
+      catch: '事業全体を知ってもらい\n認知・信頼につなげる',
+      title: 'HPがおすすめ！',
+      body: '事業や活動全体を知ってもらいたいあなた。サービス内容やプロフィールなど、事業に関するさまざまな情報をまとめ、認知や信頼につなげるホームページがおすすめです。',
+    },
+    LP: {
+      className: 'lp',
+      catch: '特定のサービスの\n申し込み・購入につなげる',
+      title: 'LPがおすすめ！',
+      body: '特定のサービスの申し込みや購入を増やしたいあなた。サービスの魅力を伝え、お客様の行動に自然とつなげるランディングページがおすすめです。',
+    },
+  };
+
+  const START = 'q1';
+  const MAX_STEPS = 4; // 最長ルートの質問数（進捗ドット用）
+
+  // ===== 状態 =====
+  let current = START;
+  let history = []; // { id, answer } のスタック
+
+  // ===== 要素 =====
+  const $ = (id) => document.getElementById(id);
+  const screens = { start: $('screen-start'), question: $('screen-question'), result: $('screen-result') };
+
+  function show(name) {
+    Object.values(screens).forEach((s) => s.classList.remove('active'));
+    screens[name].classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderQuestion() {
+    const q = QUESTIONS[current];
+    $('q-num').textContent = q.label;
+    $('q-text').innerHTML = q.text.replace(/\n/g, '<br>');
+    $('btn-back').disabled = history.length === 0;
+    $('progress').innerHTML = Array.from({ length: MAX_STEPS }, (_, i) =>
+      `<span class="dot ${i <= history.length ? 'done' : ''}"></span>`).join('');
+    show('question');
+  }
+
+  function renderResult(key) {
+    const r = RESULTS[key];
+    $('result-card').className = `result-card ${r.className}`;
+    $('result-type').textContent = key;
+    $('result-catch').innerHTML = r.catch.replace(/\n/g, '<br>');
+    $('result-body').innerHTML = `<strong>${r.title}</strong>${r.body}`;
+    $('history').innerHTML = '<li style="font-weight:700">あなたの回答</li>' + history.map(({ id, answer }) =>
+      `<li><span class="tag ${answer}">${answer.toUpperCase()}</span>${QUESTIONS[id].label}　${QUESTIONS[id].text.replace(/\n/g, '')}</li>`
+    ).join('');
+    show('result');
+  }
+
+  function answer(ans) {
+    history.push({ id: current, answer: ans });
+    const next = QUESTIONS[current][ans];
+    if (RESULTS[next]) {
+      renderResult(next);
+    } else {
+      current = next;
+      renderQuestion();
+    }
+  }
+
+  function back() {
+    const prev = history.pop();
+    if (prev) { current = prev.id; renderQuestion(); }
+  }
+
+  function reset() {
+    current = START;
+    history = [];
+    renderQuestion();
+  }
+
+  // ===== イベント =====
+  $('btn-start').addEventListener('click', reset);
+  $('btn-retry').addEventListener('click', reset);
+  $('btn-back').addEventListener('click', back);
+  document.querySelectorAll('[data-answer]').forEach((btn) =>
+    btn.addEventListener('click', () => answer(btn.dataset.answer)));
+</script>
+</body>
+</html>
