@@ -296,7 +296,7 @@
     -webkit-mask: var(--bubble) center / contain no-repeat;
             mask: var(--bubble) center / contain no-repeat;
   }
-  .bubble span { position: relative; }
+  .bubble span { position: relative; top: 1.2em; }  /* 文字を約1行分下げる */
   .bubble.b1 { --c: var(--pink); transform: rotate(-3deg); }
   .bubble.b2 { --c: #8FC7B5; transform: rotate(3deg) translateY(10px); }
   .bubble.b2::before { transform: scaleX(-1); }  /* しっぽを内側に向ける */
