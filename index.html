@@ -3,235 +3,429 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YES・NO診断｜今のあなたに必要なのはHP？LP？</title>
+<title>YES・NO診断｜今のあなたに必要なのはHP？LP？｜Atelier palette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+  /* ===== ブランドカラー（Atelier palette ガイドライン） ===== */
   :root {
-    --bg: #f7f4ef;
-    --card: #ffffff;
-    --beige: #f1ebe3;
-    --beige-line: #d9cfc2;
-    --brown: #9c9282;
-    --text: #3d3a35;
-    --sub: #7a7266;
-    --yes: #dfe8df;
-    --yes-text: #4f6a55;
-    --no: #f0dcd6;
-    --no-text: #9a5f52;
-    --hp-bg: #eaddd6;
-    --hp-text: #7a5c50;
-    --lp-bg: #dfe8df;
-    --lp-text: #4f6a55;
-    --radius: 18px;
+    --pink:   #E7A1A7;  /* メインピンク：やさしさ・温かみ */
+    --yellow: #F1EDB3;  /* サブイエロー：明るさ・前向き */
+    --green:  #A8D6C7;  /* サブグリーン：安心感・信頼 */
+    --white:  #FAF9F7;  /* ベースホワイト：清潔感・余白 */
+
+    --pink-soft:  #FBEDEE;
+    --green-soft: #EAF5F1;
+    --pink-deep:  #C9737B;
+    --green-deep: #4E8F7B;
+    --text: #3E3A39;
+    --sub:  #8A8380;
+    --line-green: #06C755;
+    --radius: 20px;
+
+    --font-logo: "Great Vibes", "Playfair Display", cursive;
+    --font-head: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
+    --font-body: "Noto Sans JP", "游ゴシック", "Yu Gothic", sans-serif;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     min-height: 100vh;
-    background: var(--bg);
+    background: var(--white);
     color: var(--text);
-    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+    font-family: var(--font-body);
     display: flex;
-    align-items: center;
     justify-content: center;
-    padding: 24px 16px;
+    padding: 24px 14px 40px;
+    /* 背景のドット */
+    background-image: radial-gradient(rgba(231, 161, 167, .25) 1.2px, transparent 1.4px);
+    background-size: 22px 22px;
   }
   .app {
+    position: relative;
     width: 100%;
     max-width: 480px;
-    background: var(--card);
-    border-radius: 24px;
-    box-shadow: 0 8px 32px rgba(120, 100, 80, .10);
-    padding: 36px 28px 32px;
-    text-align: center;
+    background: #fff;
+    border-radius: 28px;
+    box-shadow: 0 10px 40px rgba(201, 115, 123, .12);
+    overflow: hidden;
   }
-  .eyebrow {
-    letter-spacing: .2em;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--brown);
-    margin: 0 0 8px;
-  }
-  h1 { font-size: 22px; line-height: 1.5; margin: 0 0 20px; }
-  .lead { color: var(--sub); font-size: 14px; line-height: 1.8; margin: 0 0 28px; }
 
-  .screen { display: none; animation: fade .35s ease; }
+  /* ===== ヘッダー：斜めのカラーブロック ===== */
+  .hero {
+    position: relative;
+    padding: 30px 24px 34px;
+    text-align: center;
+    background:
+      linear-gradient(160deg, var(--pink) 0 52%, transparent 52.2%),
+      linear-gradient(200deg, transparent 0 62%, var(--green) 62.2%),
+      var(--yellow);
+    color: var(--text);
+  }
+  .hero.compact { padding: 18px 24px 22px; }
+  .hero-en {
+    font-size: 11px;
+    letter-spacing: .32em;
+    margin: 0 0 4px;
+    font-weight: 500;
+  }
+  .hero-title {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 23px;
+    line-height: 1.55;
+    margin: 0;
+    color: var(--text);
+    text-shadow: 0 0 12px rgba(255,255,255,.9), 0 0 2px rgba(255,255,255,.9);
+  }
+  .hero-title small { font-size: .7em; }
+  .hero.compact .hero-title { font-size: 17px; }
+  .hero-rule { width: 48px; height: 1px; background: var(--text); opacity: .5; margin: 12px auto; border: 0; }
+
+  .body { padding: 28px 26px 30px; text-align: center; }
+
+  /* ===== ロゴ（ブラシストローク＋筆記体） ===== */
+  .logo {
+    position: relative;
+    display: inline-block;
+    margin: 4px 0 2px;
+    padding: 6px 18px;
+  }
+  .logo .brush { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  .logo-text {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-logo);
+    font-size: 44px;
+    line-height: 1;
+    color: var(--text);
+  }
+  .logo-kana { font-size: 11px; letter-spacing: .4em; color: var(--sub); margin: 2px 0 0; font-family: var(--font-head); }
+  .logo.small .logo-text { font-size: 28px; }
+
+  .lead { color: var(--text); font-size: 14px; line-height: 2; margin: 20px 0 22px; }
+
+  .keywords { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 26px; padding: 0; list-style: none; }
+  .keywords li { font-size: 11px; padding: 4px 11px; border-radius: 999px; font-family: var(--font-head); font-weight: 700; }
+  .keywords li:nth-child(3n+1) { background: var(--pink-soft); color: var(--pink-deep); }
+  .keywords li:nth-child(3n+2) { background: #FAF8E2; color: #9A9150; }
+  .keywords li:nth-child(3n)   { background: var(--green-soft); color: var(--green-deep); }
+
+  /* ===== 画面切替 ===== */
+  .screen { display: none; animation: fade .4s ease; }
   .screen.active { display: block; }
   @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-  /* ボタン */
+  /* ===== ボタン ===== */
   .btn {
     appearance: none;
     border: none;
     cursor: pointer;
     font: inherit;
+    font-family: var(--font-head);
     font-weight: 700;
     border-radius: 999px;
     padding: 16px 24px;
-    transition: transform .12s ease, filter .12s ease;
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
   }
-  .btn:hover { filter: brightness(.97); }
+  .btn:hover { filter: brightness(1.03); }
   .btn:active { transform: scale(.97); }
-  .btn:focus-visible { outline: 3px solid var(--brown); outline-offset: 3px; }
-  .btn-start {
-    background: var(--brown);
-    color: #fff;
-    letter-spacing: .25em;
+  .btn:focus-visible { outline: 3px solid var(--pink-deep); outline-offset: 3px; }
+  .btn-main {
     width: 100%;
+    background: var(--pink);
+    color: #fff;
     font-size: 16px;
+    letter-spacing: .2em;
+    box-shadow: 0 6px 0 #D68D94, 0 10px 20px rgba(231,161,167,.35);
   }
-  .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
-  .btn-yes { background: var(--yes); color: var(--yes-text); font-size: 18px; }
-  .btn-no  { background: var(--no);  color: var(--no-text);  font-size: 18px; }
+  .btn-main:active { box-shadow: 0 2px 0 #D68D94; transform: translateY(4px); }
+
+  .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 26px; }
+  .btn-yes, .btn-no { font-size: 20px; letter-spacing: .1em; color: #fff; padding: 18px 10px; }
+  .btn-yes { background: var(--green); box-shadow: 0 5px 0 #8CC0AF; }
+  .btn-no  { background: var(--pink);  box-shadow: 0 5px 0 #D68D94; }
+  .btn-yes:active, .btn-no:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.08); }
   .btn-text {
     background: none;
     color: var(--sub);
     font-weight: 500;
-    font-size: 14px;
+    font-size: 13px;
     padding: 10px 12px;
-    margin-top: 16px;
+    margin-top: 14px;
   }
   .btn-text:disabled { visibility: hidden; }
 
-  /* 進捗 */
-  .progress { display: flex; justify-content: center; gap: 8px; margin-bottom: 24px; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--beige-line); transition: background .2s; }
-  .dot.done { background: var(--brown); }
+  /* ===== 進捗（桜の花びら） ===== */
+  .progress { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; }
+  .progress svg { width: 18px; height: 18px; transition: transform .25s; }
+  .progress .petal { fill: #fff; stroke: var(--pink); stroke-width: 1.6; transition: fill .25s; }
+  .progress .done .petal { fill: var(--pink); }
+  .progress .done { transform: scale(1.1); }
 
-  /* 質問カード */
+  /* ===== 質問カード ===== */
   .q-card {
-    background: var(--beige);
-    border: 1.5px solid var(--beige-line);
+    position: relative;
+    background: var(--white);
+    border: 1.5px solid #F1E3E2;
     border-radius: var(--radius);
-    padding: 28px 20px;
+    padding: 34px 20px 30px;
+    overflow: hidden;
   }
-  .q-num { font-weight: 700; color: var(--brown); margin: 0 0 12px; letter-spacing: .05em; }
-  .q-text { font-size: 18px; line-height: 1.8; margin: 0; font-weight: 600; }
+  .q-card .deco { position: absolute; width: 64px; height: 64px; opacity: .55; }
+  .q-card .deco.tl { top: -14px; left: -14px; transform: rotate(-12deg); }
+  .q-card .deco.br { bottom: -16px; right: -12px; transform: rotate(18deg); width: 76px; height: 76px; }
+  .q-num {
+    position: relative;
+    display: inline-block;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: .1em;
+    margin: 0 0 14px;
+    padding: 2px 14px;
+  }
+  .q-num::before {
+    content: "";
+    position: absolute; inset: 4px -4px 0;
+    background: var(--yellow);
+    border-radius: 40% 60% 55% 45% / 60% 40% 60% 40%;
+    z-index: -1;
+  }
+  .q-card > * { position: relative; z-index: 1; }
+  .q-text { font-family: var(--font-head); font-size: 17px; line-height: 1.85; margin: 0; font-weight: 700; }
 
-  /* 結果 */
-  .result-card { border-radius: var(--radius); padding: 28px 22px; text-align: left; }
-  .result-card.hp { background: var(--hp-bg); color: var(--hp-text); }
-  .result-card.lp { background: var(--lp-bg); color: var(--lp-text); }
-  .result-pre { font-size: 13px; margin: 0; text-align: center; }
-  .result-type { font-size: 64px; font-weight: 800; margin: 4px 0; text-align: center; line-height: 1.1; }
-  .result-catch { font-size: 14px; margin: 0 0 20px; text-align: center; }
-  .result-body { color: var(--text); font-size: 15px; line-height: 1.9; margin: 0; }
-  .result-body strong { display: block; font-size: 18px; margin-bottom: 8px; }
+  /* ===== 結果 ===== */
+  .result-card {
+    position: relative;
+    border-radius: var(--radius);
+    padding: 28px 22px 26px;
+    text-align: left;
+    overflow: hidden;
+  }
+  .result-card.hp { background: var(--pink-soft); }
+  .result-card.lp { background: var(--green-soft); }
+  .result-card .deco { position: absolute; top: -10px; right: -10px; width: 90px; height: 90px; opacity: .5; }
+  .result-pre { font-family: var(--font-head); font-size: 13px; margin: 0; text-align: center; color: var(--sub); }
+  .result-type-wrap { position: relative; text-align: center; margin: 6px 0 4px; }
+  .result-type-wrap .brush { position: absolute; left: 50%; top: 50%; width: 170px; height: 70px; transform: translate(-50%, -42%); }
+  .result-type {
+    position: relative;
+    font-family: var(--font-head);
+    font-size: 64px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.15;
+  }
+  .hp .result-type { color: var(--pink-deep); }
+  .lp .result-type { color: var(--green-deep); }
+  .result-catch { font-family: var(--font-head); font-size: 14px; margin: 0 0 22px; text-align: center; line-height: 1.7; }
+  .result-body { font-size: 14.5px; line-height: 2; margin: 0; }
+  .result-body strong { display: block; font-family: var(--font-head); font-size: 19px; margin-bottom: 8px; }
+  .hp .result-body strong { color: var(--pink-deep); }
+  .lp .result-body strong { color: var(--green-deep); }
+
   .history {
     text-align: left;
     margin: 20px 0 0;
     padding: 16px 18px;
-    background: var(--bg);
-    border-radius: 14px;
-    font-size: 13px;
+    background: var(--white);
+    border-radius: 16px;
+    font-size: 12.5px;
     color: var(--sub);
     list-style: none;
+    line-height: 1.6;
   }
   .history li { padding: 4px 0; display: flex; gap: 8px; align-items: baseline; }
-  .tag { flex-shrink: 0; font-weight: 700; font-size: 11px; padding: 2px 8px; border-radius: 999px; }
-  .tag.yes { background: var(--yes); color: var(--yes-text); }
-  .tag.no  { background: var(--no);  color: var(--no-text); }
-  .actions { margin-top: 24px; }
-  /* LP結果のみの相談CTA */
+  .history .title { font-family: var(--font-head); font-weight: 700; color: var(--text); }
+  .tag { flex-shrink: 0; font-weight: 700; font-size: 10.5px; padding: 2px 8px; border-radius: 999px; color: #fff; }
+  .tag.yes { background: var(--green); }
+  .tag.no  { background: var(--pink); }
+  .actions { margin-top: 26px; }
+  .note { font-size: 11.5px; color: var(--sub); line-height: 1.8; margin: 22px 0 0; }
+
+  /* ===== LP結果のみ：LINE無料相談 ===== */
   .cta {
     display: none;
+    position: relative;
     margin-top: 20px;
-    padding: 24px 20px;
-    border: 2px dashed var(--lp-text);
+    padding: 26px 20px 24px;
     border-radius: var(--radius);
-    background: #f4f8f4;
+    background: #fff;
+    border: 1.5px solid var(--green);
+    overflow: hidden;
   }
-  .cta.show { display: block; animation: fade .35s ease; }
-  .cta-lead { font-size: 17px; font-weight: 800; color: var(--lp-text); margin: 0 0 8px; line-height: 1.6; }
-  .cta-text { font-size: 14px; line-height: 1.8; margin: 0 0 18px; }
-  .btn-cta {
-    display: block;
+  .cta.show { display: block; animation: fade .4s ease; }
+  .cta::before {
+    content: "";
+    position: absolute; left: 0; right: 0; top: 0; height: 6px;
+    background: linear-gradient(90deg, var(--pink) 0 33.3%, var(--yellow) 33.3% 66.6%, var(--green) 66.6%);
+  }
+  .cta-lead { font-family: var(--font-head); font-size: 18px; font-weight: 700; margin: 4px 0 8px; line-height: 1.6; }
+  .cta-lead em { font-style: normal; background: linear-gradient(transparent 60%, var(--yellow) 60%); padding: 0 2px; }
+  .cta-text { font-size: 13.5px; line-height: 1.9; margin: 0 0 18px; color: var(--text); }
+  .btn-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
     text-decoration: none;
-    background: var(--lp-text);
+    background: var(--line-green);
     color: #fff;
-    font-size: 16px;
-    box-shadow: 0 4px 14px rgba(79, 106, 85, .3);
+    font-size: 15.5px;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    padding: 16px 18px;
+    box-shadow: 0 5px 0 #049A42, 0 10px 20px rgba(6,199,85,.25);
   }
-  .note { font-size: 12px; color: var(--sub); line-height: 1.7; margin: 20px 0 0; }
+  .btn-line:active { transform: translateY(3px); box-shadow: 0 2px 0 #049A42; }
+  .btn-line svg { width: 24px; height: 24px; flex-shrink: 0; }
+  .cta-sub { font-size: 11.5px; color: var(--sub); margin: 12px 0 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .screen, .cta.show { animation: none; }
+  }
 </style>
 </head>
 <body>
+
+<!-- 共通SVGパーツ（ブラシストローク用フィルター・桜） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="brushy" x="-10%" y="-30%" width="120%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035 0.6" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="9"/>
+    </filter>
+    <symbol id="sakura" viewBox="-50 -50 100 100">
+      <g fill="none" stroke="#E7A1A7" stroke-width="2.2" stroke-linejoin="round">
+        <g id="sakura-petal"><path d="M0 -6 C-14 -16 -16 -36 -6 -44 L0 -38 L6 -44 C16 -36 14 -16 0 -6Z"/><path d="M0 -12 V-26"/></g>
+        <use href="#sakura-petal" transform="rotate(72)"/>
+        <use href="#sakura-petal" transform="rotate(144)"/>
+        <use href="#sakura-petal" transform="rotate(216)"/>
+        <use href="#sakura-petal" transform="rotate(288)"/>
+        <circle r="4" fill="#E7A1A7"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
 <main class="app">
 
-  <!-- スタート画面 -->
-  <section class="screen active" id="screen-start">
-    <p class="eyebrow">YES・NO診断</p>
-    <h1>今のあなたに必要なのは<br>HP？LP？</h1>
-    <p class="lead">4つ以内の質問に YES / NO で答えるだけ。<br>今、優先して作るべきページがわかります。</p>
-    <button class="btn btn-start" id="btn-start">START</button>
-    <p class="note">※現時点でどちらを優先して作るべきかを判断するための診断です。</p>
-  </section>
+  <!-- ヘッダー -->
+  <header class="hero" id="hero">
+    <p class="hero-en">YES・NO SHINDAN</p>
+    <hr class="hero-rule">
+    <h1 class="hero-title">今のあなたに必要なのは<br>HP<small>？</small>LP<small>？</small></h1>
+  </header>
 
-  <!-- 質問画面 -->
-  <section class="screen" id="screen-question">
-    <div class="progress" id="progress" aria-hidden="true"></div>
-    <div class="q-card">
-      <p class="q-num" id="q-num"></p>
-      <p class="q-text" id="q-text" aria-live="polite"></p>
-    </div>
-    <div class="answers">
-      <button class="btn btn-yes" data-answer="yes">YES</button>
-      <button class="btn btn-no"  data-answer="no">NO</button>
-    </div>
-    <button class="btn btn-text" id="btn-back">← ひとつ前に戻る</button>
-  </section>
+  <div class="body">
 
-  <!-- 結果画面 -->
-  <section class="screen" id="screen-result">
-    <p class="eyebrow">診断結果</p>
-    <div class="result-card" id="result-card">
-      <p class="result-pre">あなたにおすすめなのは</p>
-      <p class="result-type" id="result-type"></p>
-      <p class="result-catch" id="result-catch"></p>
-      <p class="result-body" id="result-body"></p>
-    </div>
-    <div class="cta" id="cta">
-      <p class="cta-lead">LP制作したい！<br>相談してみたい！</p>
-      <p class="cta-text">という方は、コチラから<br>無料相談できます！</p>
-      <a class="btn btn-cta" id="cta-link" target="_blank" rel="noopener">無料相談はこちら ›</a>
-    </div>
-    <ul class="history" id="history"></ul>
-    <div class="actions">
-      <button class="btn btn-start" id="btn-retry">もう一度診断する</button>
-    </div>
-    <p class="note">※現時点でどちらを優先して作るべきかを判断するための診断です。</p>
-  </section>
+    <!-- スタート画面 -->
+    <section class="screen active" id="screen-start">
+      <div class="logo">
+        <svg class="brush" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true">
+          <g filter="url(#brushy)" opacity=".75">
+            <path d="M20 30 Q90 8 190 16 T285 22 L280 40 Q190 34 100 42 T15 46Z" fill="#E7A1A7"/>
+            <path d="M45 50 Q130 36 230 44 T290 48 L286 64 Q200 58 120 66 T40 68Z" fill="#F1EDB3"/>
+          </g>
+        </svg>
+        <span class="logo-text">Atelier palette</span>
+      </div>
+      <p class="logo-kana">アトリエ パレット</p>
 
+      <p class="lead">4つ以内の質問に<br>YES / NO で答えるだけ。<br>今、優先して作るべきページがわかります。</p>
+
+      <ul class="keywords" aria-hidden="true">
+        <li>やさしさ</li><li>前向き</li><li>信頼</li><li>あなたらしさ</li>
+      </ul>
+
+      <button class="btn btn-main" id="btn-start">START</button>
+      <p class="note">※現時点でどちらを優先して作るべきかを<br>判断するための診断です。</p>
+    </section>
+
+    <!-- 質問画面 -->
+    <section class="screen" id="screen-question">
+      <div class="progress" id="progress" aria-hidden="true"></div>
+      <div class="q-card">
+        <svg class="deco tl" aria-hidden="true"><use href="#sakura"/></svg>
+        <svg class="deco br" aria-hidden="true"><use href="#sakura"/></svg>
+        <p class="q-num" id="q-num"></p>
+        <p class="q-text" id="q-text" aria-live="polite"></p>
+      </div>
+      <div class="answers">
+        <button class="btn btn-yes" data-answer="yes">YES</button>
+        <button class="btn btn-no"  data-answer="no">NO</button>
+      </div>
+      <button class="btn btn-text" id="btn-back">← ひとつ前に戻る</button>
+    </section>
+
+    <!-- 結果画面 -->
+    <section class="screen" id="screen-result">
+      <div class="result-card" id="result-card">
+        <svg class="deco" aria-hidden="true"><use href="#sakura"/></svg>
+        <p class="result-pre">あなたにおすすめなのは</p>
+        <div class="result-type-wrap">
+          <svg class="brush" viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true">
+            <path id="result-brush" filter="url(#brushy)" opacity=".8" d="M10 26 Q70 10 150 18 T195 24 L190 48 Q120 42 60 52 T8 54Z"/>
+          </svg>
+          <p class="result-type" id="result-type"></p>
+        </div>
+        <p class="result-catch" id="result-catch"></p>
+        <p class="result-body" id="result-body"></p>
+      </div>
+
+      <div class="cta" id="cta">
+        <p class="cta-lead"><em>LP制作したい！</em><br><em>相談してみたい！</em></p>
+        <p class="cta-text">という方は、LINEから<br>お気軽に無料相談できます。</p>
+        <a class="btn btn-line" id="cta-link" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.4-.2.9-.7 2.6-.8 3-.1.5.2.5.4.4.2-.1 2.6-1.8 3.7-2.5.9.2 1.8.3 2.7.3 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
+          LINEで無料相談する
+        </a>
+        <p class="cta-sub">友だち追加後、メッセージを送ってください</p>
+      </div>
+
+      <ul class="history" id="history"></ul>
+      <div class="actions">
+        <button class="btn btn-main" id="btn-retry">もう一度診断する</button>
+      </div>
+      <p class="note">※現時点でどちらを優先して作るべきかを<br>判断するための診断です。</p>
+    </section>
+
+  </div>
 </main>
 
 <script>
   // ===== 診断データ（ここを編集すれば質問・分岐・結果を変更できます） =====
   const QUESTIONS = {
     q1: { label: 'Q1', text: 'あなたの事業や活動全体を\n知ってもらいたいですか？',               yes: 'q2', no: 'q3' },
-    q2: { label: 'Q2', text: '複数のサービスやメニューを\nまとめて紹介したいですか？',           yes: 'HP', no: 'q3' },
-    q3: { label: 'Q3', text: '今、特に申し込みや購入を\n増やしたいサービスがありますか？',       yes: 'q4', no: 'HP' },
-    q4: { label: 'Q4', text: 'サービスの紹介だけでなく、\n申し込みを後押しするページが欲しいですか？', yes: 'LP', no: 'HP' },
+    q2: { label: 'Q2', text: '複数のサービスや\nメニューをまとめて\n紹介したいですか？',yes: 'HP', no: 'q3' },
+    q3: { label: 'Q3', text: '今、特に申し込みや\n購入を増やしたい\nサービスがありますか？',yes: 'q4', no: 'HP' },
+    q4: { label: 'Q4', text: 'サービスの紹介だけでなく、\n申し込みを後押しする\nページが欲しいですか？', yes: 'LP', no: 'HP' },
   };
 
   const RESULTS = {
     HP: {
       className: 'hp',
+      brush: '#F1EDB3',
       catch: '事業全体を知ってもらい\n認知・信頼につなげる',
       title: 'HPがおすすめ！',
       body: '事業や活動全体を知ってもらいたいあなた。サービス内容やプロフィールなど、事業に関するさまざまな情報をまとめ、認知や信頼につなげるホームページがおすすめです。',
     },
     LP: {
       className: 'lp',
+      brush: '#F1EDB3',
       catch: '特定のサービスの\n申し込み・購入につなげる',
       title: 'LPがおすすめ！',
       body: '特定のサービスの申し込みや購入を増やしたいあなた。サービスの魅力を伝え、お客様の行動に自然とつなげるランディングページがおすすめです。',
     },
   };
 
-  // LPの結果にだけ表示する「無料相談」ボタンのリンク先（LINE・フォーム・メールなどに差し替えてください）
+  // LPの結果にだけ表示する「LINEで無料相談」ボタンのリンク先
   const CONTACT_URL = 'https://lin.ee/Tjxy45w';
 
   const START = 'q1';
-  const MAX_STEPS = 4; // 最長ルートの質問数（進捗ドット用）
+  const MAX_STEPS = 4; // 最長ルートの質問数（進捗用）
 
   // ===== 状態 =====
   let current = START;
@@ -240,30 +434,34 @@
   // ===== 要素 =====
   const $ = (id) => document.getElementById(id);
   const screens = { start: $('screen-start'), question: $('screen-question'), result: $('screen-result') };
+  const nl2br = (s) => s.replace(/\n/g, '<br>');
+  const PETAL = '<svg viewBox="-12 -12 24 24"><path class="petal" d="M0 9 C-9 3 -10 -6 -4 -10 L0 -7 L4 -10 C10 -6 9 3 0 9Z"/></svg>';
 
   function show(name) {
     Object.values(screens).forEach((s) => s.classList.remove('active'));
     screens[name].classList.add('active');
+    $('hero').classList.toggle('compact', name !== 'start');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function renderQuestion() {
     const q = QUESTIONS[current];
     $('q-num').textContent = q.label;
-    $('q-text').innerHTML = q.text.replace(/\n/g, '<br>');
+    $('q-text').innerHTML = nl2br(q.text);
     $('btn-back').disabled = history.length === 0;
     $('progress').innerHTML = Array.from({ length: MAX_STEPS }, (_, i) =>
-      `<span class="dot ${i <= history.length ? 'done' : ''}"></span>`).join('');
+      `<span class="${i <= history.length ? 'done' : ''}">${PETAL}</span>`).join('');
     show('question');
   }
 
   function renderResult(key) {
     const r = RESULTS[key];
     $('result-card').className = `result-card ${r.className}`;
+    $('result-brush').setAttribute('fill', r.brush);
     $('result-type').textContent = key;
-    $('result-catch').innerHTML = r.catch.replace(/\n/g, '<br>');
+    $('result-catch').innerHTML = nl2br(r.catch);
     $('result-body').innerHTML = `<strong>${r.title}</strong>${r.body}`;
-    $('history').innerHTML = '<li style="font-weight:700">あなたの回答</li>' + history.map(({ id, answer }) =>
+    $('history').innerHTML = '<li class="title">あなたの回答</li>' + history.map(({ id, answer }) =>
       `<li><span class="tag ${answer}">${answer.toUpperCase()}</span>${QUESTIONS[id].label}　${QUESTIONS[id].text.replace(/\n/g, '')}</li>`
     ).join('');
     $('cta').classList.toggle('show', key === 'LP');
